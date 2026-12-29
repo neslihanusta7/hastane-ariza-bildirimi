@@ -1,0 +1,16 @@
+{
+  "name": "hastane-ariza-bildirimi",
+  "version": "1.0.0",
+  "description": "Hastane Arıza Bildirim Sistemi - ders projesi",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "sqlite3": "5.1.7"
+  }
+}

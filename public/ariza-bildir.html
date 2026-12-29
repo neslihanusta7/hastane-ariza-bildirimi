@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arıza Bildir | Hastane Arıza Bildirim Sistemi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- üst kısım -->
+  <header>
+    <nav class="navbar navbar-expand-md ust-menu" aria-label="Ana menü">
+      <div class="site-bandi">
+        <div class="container">
+          <a class="navbar-brand" href="/index.html">
+            <span class="site-isareti"></span>
+            <span>
+              <span class="site-adi">Hastane Arıza Bildirim Sistemi</span>
+              <span class="site-aciklamasi">Cihaz ve ekipman arıza takibi</span>
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+      <!-- menü -->
+      <div class="menu-bandi">
+        <div class="container">
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/index.html">Ana Sayfa</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/arizalar.html">Arızalar</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/hakkinda.html">Hakkında</a>
+              </li>
+            </ul>
+            <a class="btn btn-ana menu-dugmesi" href="/ariza-bildir.html" aria-current="page">Arıza Bildir</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- arıza bildir başlığı -->
+    <div class="baslik-bandi">
+      <div class="container">
+        <nav aria-label="Sayfa yolu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.html">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="/arizalar.html">Arızalar</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Arıza bildir</li>
+          </ol>
+        </nav>
+        <h1>Arıza bildir</h1>
+        <p>Bozulan cihaz veya ekipmanın bilgilerini girin.</p>
+      </div>
+    </div>
+
+    <div class="container sayfa">
+      <div id="mesajAlani" aria-live="polite"></div>
+
+      <div class="row g-4" id="formAlani">
+        <!-- form -->
+        <div class="col-lg-8">
+          <form class="card panel" id="arizaFormu" novalidate>
+            <div class="card-body row g-3">
+              <div class="col-sm-8">
+                <label class="form-label" for="bolum">Bölüm</label>
+                <select class="form-select" id="bolum" required>
+                  <option value="">Bölüm seçin</option>
+                  <option>Acil Servis</option>
+                  <option>Yoğun Bakım</option>
+                  <option>Ameliyathane</option>
+                  <option>Radyoloji</option>
+                  <option>Laboratuvar</option>
+                  <option>Poliklinik</option>
+                  <option>Yatan Hasta Servisi</option>
+                </select>
+                <div class="invalid-feedback">Lütfen bir bölüm seçin.</div>
+              </div>
+
+              <div class="col-sm-4">
+                <label class="form-label" for="oda">Oda</label>
+                <input class="form-control" type="text" id="oda" maxlength="5" placeholder="B-204" autocomplete="off" required>
+                <div class="invalid-feedback">Odayı B-204 biçiminde yazın.</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="cihaz">Cihaz veya ekipman</label>
+                <input class="form-control" type="text" id="cihaz" maxlength="60" placeholder="Örnek: Hasta monitörü" autocomplete="off" required>
+                <div class="invalid-feedback">Cihaz adını yazın (en fazla 60 karakter).</div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="aciklama">Arıza açıklaması</label>
+                <textarea class="form-control" id="aciklama" rows="3" maxlength="150" aria-describedby="aciklamaNotu" required></textarea>
+                <div class="invalid-feedback">Arızayı kısaca açıklayın (en fazla 150 karakter).</div>
+                <div class="form-text" id="aciklamaNotu">Tek kısa cümle yeterlidir. Hasta bilgisi yazmayın.</div>
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label" for="oncelik">Öncelik</label>
+                <select class="form-select" id="oncelik" required>
+                  <option value="">Öncelik seçin</option>
+                  <option>Düşük</option>
+                  <option>Orta</option>
+                  <option>Acil</option>
+                </select>
+                <div class="invalid-feedback">Lütfen bir öncelik seçin.</div>
+              </div>
+
+              <div class="col-12 dugme-grubu">
+                <button class="btn btn-ana" type="submit" id="kaydetDugmesi">Arızayı bildir</button>
+                <a class="btn btn-ikincil" href="/arizalar.html">Vazgeç</a>
+              </div>
+            </div>
+          </form>
+        </div>
+        <!-- bilgi kutusu -->
+        <aside class="col-lg-4">
+          <div class="card panel bilgi-karti">
+            <div class="card-header">
+              <h2>Öncelik nasıl seçilir?</h2>
+            </div>
+            <dl class="card-body">
+              <dt>Düşük</dt>
+              <dd>Cihaz kullanılabiliyor, arıza işi aksatmıyor.</dd>
+              <dt>Orta</dt>
+              <dd>Cihaz kısmen çalışıyor veya iş yavaşlıyor.</dd>
+              <dt>Acil</dt>
+              <dd>Cihaz kullanılamıyor ve hemen müdahale gerekiyor.</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer class="alt-bilgi">
+    <div class="container">
+      <span>Bu site ders projesidir, veriler gerçek değildir.</span>
+      <a href="/hakkinda.html">Proje hakkında</a>
+    </div>
+  </footer>
+
+  <script src="/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/ortak.js"></script>
+  <script src="/js/ariza-bildir.js"></script>
+</body>
+</html>

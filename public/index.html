@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana Sayfa | Hastane Arıza Bildirim Sistemi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- üst kısım -->
+  <header>
+    <nav class="navbar navbar-expand-md ust-menu" aria-label="Ana menü">
+      <div class="site-bandi">
+        <div class="container">
+          <a class="navbar-brand" href="/index.html">
+            <span class="site-isareti"></span>
+            <span>
+              <span class="site-adi">Hastane Arıza Bildirim Sistemi</span>
+              <span class="site-aciklamasi">Cihaz ve ekipman arıza takibi</span>
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+      <!-- menü -->
+      <div class="menu-bandi">
+        <div class="container">
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/index.html">Ana Sayfa</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/arizalar.html">Arızalar</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/hakkinda.html">Hakkında</a>
+              </li>
+            </ul>
+            <a class="btn btn-ana menu-dugmesi" href="/ariza-bildir.html">Arıza Bildir</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ana sayfa başlığı -->
+    <div class="baslik-bandi">
+      <div class="container">
+        <h1>Genel durum</h1>
+        <p>Cihaz ve ekipman arızalarının güncel özeti.</p>
+        <a class="btn btn-ana d-md-none" href="/ariza-bildir.html">Arıza Bildir</a>
+      </div>
+    </div>
+
+    <div class="container sayfa">
+      <div id="mesajAlani" aria-live="polite"></div>
+
+      <!-- özet sayıları -->
+      <section class="card ozet-karti" aria-label="Arıza sayıları">
+        <a class="ozet-kutusu" href="/arizalar.html">
+          <span class="ozet-sayi" id="toplamSayi">-</span>
+          <span class="ozet-etiket">Toplam arıza</span>
+        </a>
+        <a class="ozet-kutusu ozet-bekleyen" href="/arizalar.html?durum=Bekliyor">
+          <span class="ozet-sayi" id="bekleyenSayi">-</span>
+          <span class="ozet-etiket">Bekleyen</span>
+        </a>
+        <a class="ozet-kutusu ozet-islemde" href="/arizalar.html?durum=İşlemde">
+          <span class="ozet-sayi" id="islemdeSayi">-</span>
+          <span class="ozet-etiket">İşlemde</span>
+        </a>
+        <a class="ozet-kutusu ozet-cozulen" href="/arizalar.html?durum=Çözüldü">
+          <span class="ozet-sayi" id="cozulenSayi">-</span>
+          <span class="ozet-etiket">Çözülen</span>
+        </a>
+      </section>
+
+      <!-- acil arızalar -->
+      <section class="card panel">
+        <div class="card-header baslikli-ust">
+          <h2>Çözülmemiş acil arızalar</h2>
+          <a href="/arizalar.html">Tüm arızalar</a>
+        </div>
+        <div class="list-group list-group-flush" id="acilListesi"></div>
+        <p class="bos-mesaj d-none" id="acilYok">Çözülmemiş acil arıza yok.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer class="alt-bilgi">
+    <div class="container">
+      <span>Bu site ders projesidir, veriler gerçek değildir.</span>
+      <a href="/hakkinda.html">Proje hakkında</a>
+    </div>
+  </footer>
+
+  <script src="/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/ortak.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arızalar | Hastane Arıza Bildirim Sistemi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- üst kısım -->
+  <header>
+    <nav class="navbar navbar-expand-md ust-menu" aria-label="Ana menü">
+      <div class="site-bandi">
+        <div class="container">
+          <a class="navbar-brand" href="/index.html">
+            <span class="site-isareti"></span>
+            <span>
+              <span class="site-adi">Hastane Arıza Bildirim Sistemi</span>
+              <span class="site-aciklamasi">Cihaz ve ekipman arıza takibi</span>
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+      <!-- menü -->
+      <div class="menu-bandi">
+        <div class="container">
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/index.html">Ana Sayfa</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/arizalar.html">Arızalar</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/hakkinda.html">Hakkında</a>
+              </li>
+            </ul>
+            <a class="btn btn-ana menu-dugmesi" href="/ariza-bildir.html">Arıza Bildir</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- arızalar başlığı -->
+    <div class="baslik-bandi">
+      <div class="container">
+        <nav aria-label="Sayfa yolu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.html">Ana Sayfa</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Arızalar</li>
+          </ol>
+        </nav>
+        <h1>Arızalar</h1>
+        <p>Bildirilen arızaları arayın ve filtreleyin.</p>
+        <a class="btn btn-ana d-md-none" href="/ariza-bildir.html">Arıza Bildir</a>
+      </div>
+    </div>
+
+    <div class="container sayfa">
+      <div id="mesajAlani" aria-live="polite"></div>
+
+      <section class="card panel">
+        <!-- filtreler -->
+        <form class="card-header row g-3 filtre-alani" id="filtreFormu">
+          <div class="col-12 col-lg-3">
+            <label class="form-label" for="arama">Cihaz adı</label>
+            <input class="form-control" type="search" id="arama" maxlength="60" placeholder="Örnek: monitör">
+          </div>
+          <div class="col-12 col-sm-4 col-lg-3">
+            <label class="form-label" for="bolumFiltre">Bölüm</label>
+            <select class="form-select" id="bolumFiltre">
+              <option value="">Tümü</option>
+              <option>Acil Servis</option>
+              <option>Yoğun Bakım</option>
+              <option>Ameliyathane</option>
+              <option>Radyoloji</option>
+              <option>Laboratuvar</option>
+              <option>Poliklinik</option>
+              <option>Yatan Hasta Servisi</option>
+            </select>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2">
+            <label class="form-label" for="oncelikFiltre">Öncelik</label>
+            <select class="form-select" id="oncelikFiltre">
+              <option value="">Tümü</option>
+              <option>Düşük</option>
+              <option>Orta</option>
+              <option>Acil</option>
+            </select>
+          </div>
+          <div class="col-6 col-sm-4 col-lg-2">
+            <label class="form-label" for="durumFiltre">Durum</label>
+            <select class="form-select" id="durumFiltre">
+              <option value="">Tümü</option>
+              <option>Bekliyor</option>
+              <option>İşlemde</option>
+              <option>Çözüldü</option>
+            </select>
+          </div>
+          <div class="col-12 col-lg-2 d-flex align-items-end">
+            <button class="btn btn-ikincil w-100" type="reset">Temizle</button>
+          </div>
+        </form>
+
+        <!-- tablo -->
+        <table class="table table-hover align-middle ariza-tablosu">
+          <thead>
+            <tr>
+              <th scope="col">No</th>
+              <th scope="col">Cihaz</th>
+              <th scope="col">Bölüm</th>
+              <th scope="col">Oda</th>
+              <th scope="col">Öncelik</th>
+              <th scope="col">Durum</th>
+              <th scope="col">Tarih</th>
+            </tr>
+          </thead>
+          <tbody id="arizaSatirlari"></tbody>
+        </table>
+        <p class="bos-mesaj d-none" id="kayitYok">Kayıt bulunamadı</p>
+        <p class="card-footer kayit-sayisi" id="kayitSayisi" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer class="alt-bilgi">
+    <div class="container">
+      <span>Bu site ders projesidir, veriler gerçek değildir.</span>
+      <a href="/hakkinda.html">Proje hakkında</a>
+    </div>
+  </footer>
+
+  <script src="/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/ortak.js"></script>
+  <script src="/js/arizalar.js"></script>
+</body>
+</html>

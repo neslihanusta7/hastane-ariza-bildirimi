@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hakkında | Hastane Arıza Bildirim Sistemi</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- üst kısım -->
+  <header>
+    <nav class="navbar navbar-expand-md ust-menu" aria-label="Ana menü">
+      <div class="site-bandi">
+        <div class="container">
+          <a class="navbar-brand" href="/index.html">
+            <span class="site-isareti"></span>
+            <span>
+              <span class="site-adi">Hastane Arıza Bildirim Sistemi</span>
+              <span class="site-aciklamasi">Cihaz ve ekipman arıza takibi</span>
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+      <!-- menü -->
+      <div class="menu-bandi">
+        <div class="container">
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="/index.html">Ana Sayfa</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/arizalar.html">Arızalar</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/hakkinda.html">Hakkında</a>
+              </li>
+            </ul>
+            <a class="btn btn-ana menu-dugmesi" href="/ariza-bildir.html">Arıza Bildir</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- hakkında başlığı -->
+    <div class="baslik-bandi">
+      <div class="container">
+        <nav aria-label="Sayfa yolu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.html">Ana Sayfa</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Hakkında</li>
+          </ol>
+        </nav>
+        <h1>Hakkında</h1>
+        <p>Projenin amacı ve kullanılan teknolojiler.</p>
+      </div>
+    </div>
+
+    <div class="container sayfa">
+      <div class="row g-4">
+        <!-- proje -->
+        <section class="col-lg-5 hakkinda-metni">
+          <h2>Proje</h2>
+          <p class="ders-notu">Bu web sitesi, Web Tasarımı ve Programlama dersi kapsamında yapılmıştır.</p>
+          <p>Hastane personeli bozulan cihaz ve ekipmanları bildirir. Teknik ekip arızaları takip eder ve durumlarını günceller.</p>
+          <p>Sistem yalnızca cihaz ve ekipman arızaları içindir. Hasta bilgisi tutulmaz.</p>
+        </section>
+
+        <!-- teknolojiler -->
+        <section class="col-lg-7">
+          <div class="card panel">
+            <div class="card-header">
+              <h2>Kullanılan teknolojiler</h2>
+            </div>
+            <dl>
+              <div class="teknoloji-satiri">
+                <dt>HTML</dt>
+                <dd>Sayfaların yapısını ve içeriğini oluşturur.</dd>
+              </div>
+              <div class="teknoloji-satiri">
+                <dt>CSS</dt>
+                <dd>Renkleri, yerleşimi ve telefon görünümünü düzenler.</dd>
+              </div>
+              <div class="teknoloji-satiri">
+                <dt>Bootstrap</dt>
+                <dd>Menü, kart, tablo, uyarı ve onay penceresi gibi hazır bileşenleri sağlar.</dd>
+              </div>
+              <div class="teknoloji-satiri">
+                <dt>JavaScript</dt>
+                <dd>Formları kontrol eder, arıza listesini yazar ve filtreler.</dd>
+              </div>
+              <div class="teknoloji-satiri">
+                <dt>Node.js</dt>
+                <dd>Sunucuyu çalıştırır, sayfaları ve arıza verilerini gönderir.</dd>
+              </div>
+              <div class="teknoloji-satiri">
+                <dt>SQLite</dt>
+                <dd>Arıza kayıtlarını veritabanında saklar.</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer class="alt-bilgi">
+    <div class="container">
+      <span>Bu site ders projesidir, veriler gerçek değildir.</span>
+      <a href="/hakkinda.html">Proje hakkında</a>
+    </div>
+  </footer>
+
+  <script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
